@@ -16,7 +16,7 @@ import {
   Stack,
   TextField,
 } from "@mui/material";
-import { ElementType } from "react";
+import { ComponentType, ElementType } from "react";
 import { Controller, useForm } from "react-hook-form";
 import InputMask, { Props } from "react-input-mask";
 
@@ -26,9 +26,12 @@ interface ModalProps {
   open: boolean;
 }
 
+// react-input-mask's types are incompatible with newer @types/react JSX checking; runtime component is fine.
+const InputMaskComponent = InputMask as unknown as ComponentType<Props>;
+
 const TextMaskCustom = (props: Props) => {
   return (
-    <InputMask
+    <InputMaskComponent
       {...props}
       mask={"+7 (999) 999 9999"}
       maskChar={"_"}
