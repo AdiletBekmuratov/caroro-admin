@@ -8,10 +8,10 @@ import { z } from 'zod';
 export const LoginSchema = z
   .object({
     email: z
-      .string({ required_error: ERROR_REQUIRED_FIELD })
+      .string({ error: ERROR_REQUIRED_FIELD })
       .email(ERROR_INCORRECT_EMAIL),
     password: z
-      .string({ required_error: ERROR_REQUIRED_FIELD })
+      .string({ error: ERROR_REQUIRED_FIELD })
       .regex(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#\$%\^&\*-.+_])(?=.{8,})/,
         ERROR_WEAK_PASSWORD,
